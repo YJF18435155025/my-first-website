@@ -3,504 +3,245 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>º½Â·µãÌáÈ¡¹¤¾ß</title>
+    <title>é‡è¦æ—¥å­å€’è®¡æ—¶</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
-            font-family: 'Microsoft YaHei', Arial, sans-serif;
-            line-height: 1.6;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            overflow: hidden;
-        }
-        
-        .header {
-            background: linear-gradient(135deg, #2c3e50, #34495e);
             color: white;
-            padding: 30px;
-            text-align: center;
-        }
-        
-        .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-        
-        .header p {
-            opacity: 0.9;
-            font-size: 1.1em;
-        }
-        
-        .content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            padding: 30px;
-        }
-        
-        @media (max-width: 768px) {
-            .content {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .input-section, .output-section {
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-        }
-        
-        .section-title {
-            font-size: 1.4em;
-            color: #2c3e50;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #3498db;
-        }
-        
-        textarea {
-            width: 100%;
-            height: 300px;
-            padding: 15px;
-            border: 2px solid #bdc3c7;
-            border-radius: 8px;
-            font-family: 'Consolas', monospace;
-            font-size: 14px;
-            resize: vertical;
-            transition: border-color 0.3s;
-        }
-        
-        textarea:focus {
-            outline: none;
-            border-color: #3498db;
-        }
-        
-        .output-area {
-            background: #f8f9fa;
-            border: 2px solid #e9ecef;
-        }
-        
-        .controls {
-            display: flex;
-            gap: 10px;
-            margin: 20px 0;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
             align-items: center;
-            gap: 8px;
-        }
-        
-        .btn-primary {
-            background: #3498db;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background: #2980b9;
-            transform: translateY(-2px);
-        }
-        
-        .btn-success {
-            background: #27ae60;
-            color: white;
-        }
-        
-        .btn-success:hover {
-            background: #219a52;
-            transform: translateY(-2px);
-        }
-        
-        .btn-secondary {
-            background: #95a5a6;
-            color: white;
-        }
-        
-        .btn-secondary:hover {
-            background: #7f8c8d;
-        }
-        
-        .stats {
-            background: #ecf0f1;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
-        
-        .stat-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-        }
-        
-        .failed-item {
-            background: #fff3cd;
-            border: 1px solid #ffeaa7;
-            border-radius: 4px;
-            padding: 8px 12px;
-            margin: 5px 0;
-            font-family: 'Consolas', monospace;
-            font-size: 13px;
-        }
-        
-        .example {
-            background: #e8f4fd;
-            border-left: 4px solid #3498db;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 4px;
-        }
-        
-        .example h4 {
-            color: #2c3e50;
-            margin-bottom: 8px;
-        }
-        
-        .highlight {
-            background: #fff3cd;
-            padding: 2px 4px;
-            border-radius: 3px;
-        }
-        
-        .footer {
-            text-align: center;
+            justify-content: center;
             padding: 20px;
-            background: #f8f9fa;
-            color: #6c757d;
-            border-top: 1px solid #dee2e6;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .target-date {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .countdown-number {
+            font-size: 3em;
+            font-weight: bold;
+            display: block;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .countdown-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .message {
+            font-size: 2em;
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .instructions {
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .countdown-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .countdown-number {
+                font-size: 2.5em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .countdown-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1>?? º½Â·µãÌáÈ¡¹¤¾ß</h1>
-            <p>×¨Òµ¡¢¸ßĞ§µÄº½Â·µãÊ¶±ğÓë×ª»»¹¤¾ß</p>
+        <h1>ğŸ‰ é‡è¦æ—¥å­å€’è®¡æ—¶ ğŸ‰</h1>
+        <p class="subtitle">æ¯ä¸€å¤©éƒ½ç¦»ç›®æ ‡æ›´è¿‘ä¸€æ­¥ï¼</p>
+        
+        <div class="target-date">
+            ç›®æ ‡æ—¥æœŸï¼š<strong id="targetDateDisplay">2024å¹´12æœˆ31æ—¥</strong>
         </div>
         
-        <div class="content">
-            <div class="input-section">
-                <h2 class="section-title">?? ÊäÈëÊı¾İ</h2>
-                
-                <div class="example">
-                    <h4>?? Ê¹ÓÃÊ¾Àı</h4>
-                    <p>ÊäÈë£º<span class="highlight">±±¾©/Ê×¶¼¾­RUSDO¡¢W45VAGBI¡¢B215EKETA¡¢B208³¤ÖÎNDB(SQ)ÖÁ³¤ÖÎ/Íõ´å</span></p>
-                    <p>Êä³ö£º<span class="highlight">RUSDO W45 VAGBI B215 EKETA B208 SQ</span></p>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div id="countdownContainer">
+            <div class="countdown-grid">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">0</span>
+                    <span class="countdown-label">å¤©</span>
                 </div>
-                
-                <textarea id="inputText" placeholder="ÇëÔÚ´Ë´¦Õ³Ìù»òÊäÈëº½Â·µãÃèÊöÎÄ±¾...&#10;ÀıÈç£ºÎ÷°²/ÏÌÑô¾­Âå´¨VOR(WJC)¡¢G212´óÍõ×¯VOR(VYK)¡¢W34VAPGU¡¢W100ORAVA¡¢W201UNSEK¡¢A326DONVO¡¢G597ÖÁAGAVO"></textarea>
-                
-                <div class="controls">
-                    <button class="btn btn-primary" onclick="convertWaypoints()">
-                        <span>?? ×ª»»º½Â·µã</span>
-                    </button>
-                    <button class="btn btn-secondary" onclick="clearAll()">
-                        <span>??? Çå¿ÕËùÓĞ</span>
-                    </button>
-                    <button class="btn btn-secondary" onclick="loadExample()">
-                        <span>?? ¼ÓÔØÊ¾Àı</span>
-                    </button>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">0</span>
+                    <span class="countdown-label">å°æ—¶</span>
                 </div>
-                
-                <div class="stats" id="inputStats">
-                    <div class="stat-item">
-                        <span>ÊäÈëĞĞÊı£º</span>
-                        <span id="inputLineCount">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span>×Ö·ûÊıÁ¿£º</span>
-                        <span id="inputCharCount">0</span>
-                    </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">0</span>
+                    <span class="countdown-label">åˆ†é’Ÿ</span>
                 </div>
-            </div>
-            
-            <div class="output-section">
-                <h2 class="section-title">?? ×ª»»½á¹û</h2>
-                
-                <textarea id="outputText" class="output-area" readonly placeholder="×ª»»½á¹û½«ÏÔÊ¾ÔÚÕâÀï..."></textarea>
-                
-                <div class="controls">
-                    <button class="btn btn-success" onclick="copyToClipboard()">
-                        <span>?? ¸´ÖÆ½á¹û</span>
-                    </button>
-                    <button class="btn btn-secondary" onclick="downloadResult()">
-                        <span>?? ÏÂÔØ½á¹û</span>
-                    </button>
-                </div>
-                
-                <div class="stats" id="outputStats">
-                    <div class="stat-item">
-                        <span>Êä³öĞĞÊı£º</span>
-                        <span id="outputLineCount">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span>×ª»»³É¹¦ÂÊ£º</span>
-                        <span id="successRate">0%</span>
-                    </div>
-                    <div class="stat-item">
-                        <span>³É¹¦×ª»»£º</span>
-                        <span id="successCount">0 ĞĞ</span>
-                    </div>
-                    <div class="stat-item">
-                        <span>×ª»»Ê§°Ü£º</span>
-                        <span id="failedCount" style="color: #e74c3c;">0 ĞĞ</span>
-                    </div>
-                </div>
-                
-                <div id="failedItems" style="display: none;">
-                    <h4 style="color: #e74c3c; margin: 15px 0 10px 0;">? ×ª»»Ê§°ÜµÄÏîÄ¿£º</h4>
-                    <div id="failedList"></div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">0</span>
+                    <span class="countdown-label">ç§’</span>
                 </div>
             </div>
         </div>
         
-        <div class="footer">
-            <p>? 2024 º½Â·µãÌáÈ¡¹¤¾ß | ×¨ÎªÃñº½×¨ÒµÈËÊ¿Éè¼Æ</p>
+        <div class="message" id="message" style="display: none;">
+            ğŸŠ æ­å–œï¼æœŸå¾…çš„æ—¥å­ç»ˆäºåˆ°æ¥ï¼ ğŸŠ
+        </div>
+        
+        <div class="instructions">
+            <p><strong>ä½¿ç”¨è¯´æ˜ï¼š</strong> è¿™ä¸ªé¡µé¢ä¼šè‡ªåŠ¨å€’è®¡æ—¶åˆ°ç›®æ ‡æ—¥æœŸã€‚è¦ä¿®æ”¹ç›®æ ‡æ—¥æœŸï¼Œéœ€è¦ç¼–è¾‘ä»£ç ä¸­çš„ç›®æ ‡æ—¶é—´ã€‚</p>
+            <p>å½“å‰ç›®æ ‡ï¼š2024å¹´12æœˆ31æ—¥ï¼ˆå¯ä»¥è”ç³»å¸®ä½ åˆ›å»ºçš„äººä¿®æ”¹ï¼‰</p>
         </div>
     </div>
 
     <script>
-        // ºËĞÄ×ª»»º¯Êı - ½«VBAÂß¼­×ª»»ÎªJavaScript
-        function simpleExtractWaypoints(text) {
-            if (!text || text.trim() === '') return '';
-            
-            // µÚÒ»²½£ºÖ±½ÓÉ¾³ıVORºÍNDB×ÖÑù
-            text = text.replace(/VOR/g, '').replace(/NDB/g, '');
-            
-            let result = '';
-            let currentWord = '';
-            
-            // µÚ¶ş²½£ºÌáÈ¡ËùÓĞ´óĞ´×ÖÄ¸ºÍÊı×Ö
-            for (let i = 0; i < text.length; i++) {
-                const char = text[i];
-                const code = char.charCodeAt(0);
-                
-                // ¼ì²éÊÇ·ñÊÇ´óĞ´×ÖÄ¸»òÊı×Ö
-                if ((code >= 65 && code <= 90) || (code >= 48 && code <= 57)) {
-                    currentWord += char;
-                } else {
-                    // µ±Óöµ½·Ç×ÖÄ¸Êı×Ö×Ö·ûÊ±£¬Èç¹ûcurrentWord²»Îª¿Õ£¬¾ÍÌí¼Óµ½½á¹ûÖĞ
-                    if (currentWord !== '') {
-                        // ²ğ·ÖÁ¬Ğ´µÄº½Â·µã²¢Ìí¼Óµ½½á¹û
-                        result += ' ' + splitCombinedWord(currentWord);
-                        currentWord = '';
-                    }
-                }
-            }
-            
-            // ´¦Àí×îºóÒ»¸öµ¥´Ê
-            if (currentWord !== '') {
-                result += ' ' + splitCombinedWord(currentWord);
-            }
-            
-            // ÇåÀí¶àÓà¿Õ¸ñ²¢·µ»Ø
-            return result.trim().replace(/\s+/g, ' ');
-        }
+        // è®¾ç½®ç›®æ ‡æ—¥æœŸå’Œæ—¶é—´ (æ ¼å¼ï¼šå¹´, æœˆ-1, æ—¥, æ—¶, åˆ†, ç§’)
+        // ä¾‹å¦‚ï¼š2024å¹´12æœˆ31æ—¥ 23:59:59
+        const targetDate = new Date(2024, 11, 31, 23, 59, 59);
         
-        function splitCombinedWord(word) {
-            // Èç¹ûµ¥´Ê³¤¶ÈĞ¡ÓÚ4£¬Ö±½Ó·µ»Ø
-            if (word.length < 4) return word;
-            
-            let result = '';
-            
-            // Ñ°ÕÒ²ğ·Öµã£º×ÖÄ¸µ½Êı×Ö»òÊı×Öµ½×ÖÄ¸µÄ×ª»»
-            for (let i = 2; i < word.length - 1; i++) {
-                const char1 = word[i];
-                const char2 = word[i + 1];
-                
-                if ((isLetter(char1) && isDigit(char2)) || 
-                    (isDigit(char1) && isLetter(char2))) {
-                    
-                    // ¼ì²éµÚÒ»²¿·ÖÊÇ·ñÊÇÓĞĞ§µÄº½Â·´úºÅ
-                    if (isValidRouteCode(word.substring(0, i))) {
-                        // ²ğ·Ö²¢µİ¹é´¦ÀíµÚ¶ş²¿·Ö
-                        result = word.substring(0, i) + ' ' + splitCombinedWord(word.substring(i));
-                        break;
-                    }
-                }
-            }
-            
-            // Èç¹ûÃ»ÓĞÕÒµ½²ğ·Öµã£¬·µ»ØÔ­´Ê
-            return result || word;
-        }
-        
-        function isValidRouteCode(code) {
-            // ¼ì²éÊÇ·ñÊÇÓĞĞ§µÄº½Â·´úºÅ£¨×ÖÄ¸+Êı×Ö£¬ÈçG212, W34µÈ£©
-            if (code.length < 2 || code.length > 5) return false;
-            
-            let hasLetter = false;
-            let hasDigit = false;
-            
-            for (let i = 0; i < code.length; i++) {
-                if (isLetter(code[i])) {
-                    hasLetter = true;
-                } else if (isDigit(code[i])) {
-                    hasDigit = true;
-                } else {
-                    return false;
-                }
-            }
-            
-            return hasLetter && hasDigit;
-        }
-        
-        function isLetter(char) {
-            const code = char.charCodeAt(0);
-            return code >= 65 && code <= 90; // A-Z
-        }
-        
-        function isDigit(char) {
-            const code = char.charCodeAt(0);
-            return code >= 48 && code <= 57; // 0-9
-        }
-        
-        // Ö÷×ª»»º¯Êı
-        function convertWaypoints() {
-            const inputText = document.getElementById('inputText').value;
-            const outputText = document.getElementById('outputText');
-            const lines = inputText.split('\n');
-            
-            let outputLines = [];
-            let successCount = 0;
-            let failedCount = 0;
-            let failedItems = [];
-            
-            // ´¦ÀíÃ¿Ò»ĞĞ
-            lines.forEach((line, index) => {
-                if (line.trim() === '') {
-                    outputLines.push('');
-                    return;
-                }
-                
-                const result = simpleExtractWaypoints(line);
-                if (result) {
-                    outputLines.push(result);
-                    successCount++;
-                } else {
-                    outputLines.push('? ×ª»»Ê§°Ü');
-                    failedCount++;
-                    failedItems.push({
-                        line: index + 1,
-                        original: line.trim()
-                    });
-                }
-            });
-            
-            // ¸üĞÂÊä³ö
-            outputText.value = outputLines.join('\n');
-            
-            // ¸üĞÂÍ³¼ÆĞÅÏ¢
-            updateStats(inputText, outputLines, successCount, failedCount, failedItems);
-        }
-        
-        // ¸üĞÂÍ³¼ÆĞÅÏ¢
-        function updateStats(inputText, outputLines, successCount, failedCount, failedItems) {
-            // ÊäÈëÍ³¼Æ
-            document.getElementById('inputLineCount').textContent = inputText.split('\n').length;
-            document.getElementById('inputCharCount').textContent = inputText.length;
-            
-            // Êä³öÍ³¼Æ
-            document.getElementById('outputLineCount').textContent = outputLines.length;
-            document.getElementById('successCount').textContent = successCount + ' ĞĞ';
-            document.getElementById('failedCount').textContent = failedCount + ' ĞĞ';
-            
-            const total = successCount + failedCount;
-            const successRate = total > 0 ? Math.round((successCount / total) * 100) : 0;
-            document.getElementById('successRate').textContent = successRate + '%';
-            
-            // ÏÔÊ¾Ê§°ÜÏîÄ¿
-            const failedContainer = document.getElementById('failedItems');
-            const failedList = document.getElementById('failedList');
-            
-            if (failedCount > 0) {
-                failedContainer.style.display = 'block';
-                failedList.innerHTML = failedItems.map(item => 
-                    `<div class="failed-item">µÚ${item.line}ĞĞ: ${item.original}</div>`
-                ).join('');
-            } else {
-                failedContainer.style.display = 'none';
-            }
-        }
-        
-        // ¸´ÖÆµ½¼ôÌù°å
-        function copyToClipboard() {
-            const outputText = document.getElementById('outputText');
-            outputText.select();
-            document.execCommand('copy');
-            
-            // ÏÔÊ¾¸´ÖÆ³É¹¦ÌáÊ¾
-            alert('½á¹ûÒÑ¸´ÖÆµ½¼ôÌù°å£¡');
-        }
-        
-        // ÏÂÔØ½á¹û
-        function downloadResult() {
-            const outputText = document.getElementById('outputText').value;
-            if (!outputText) {
-                alert('Ã»ÓĞ¿ÉÏÂÔØµÄÄÚÈİ£¡');
+        // æ˜¾ç¤ºè®¾ç½®çš„ç›®æ ‡æ—¥æœŸ
+        document.getElementById('targetDateDisplay').textContent = targetDate.getFullYear() + 'å¹´' + 
+                                                                 (targetDate.getMonth() + 1) + 'æœˆ' + 
+                                                                 targetDate.getDate() + 'æ—¥';
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            // å¦‚æœå€’è®¡æ—¶ç»“æŸ
+            if (distance < 0) {
+                document.getElementById('countdownContainer').style.display = 'none';
+                document.getElementById('message').style.display = 'block';
+                document.getElementById('progressBar').style.width = '100%';
                 return;
             }
+
+            // è®¡ç®—å¤©ã€æ—¶ã€åˆ†ã€ç§’
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // æ›´æ–°æ˜¾ç¤º
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+
+            // æ›´æ–°è¿›åº¦æ¡ï¼ˆä»¥å¹´ä¸ºå•ä½ï¼‰
+            const startDate = new Date(targetDate.getFullYear(), 0, 1); // å½“å¹´1æœˆ1æ—¥
+            const endDate = new Date(targetDate.getFullYear() + 1, 0, 1); // ä¸‹å¹´1æœˆ1æ—¥
+            const totalYear = endDate - startDate;
+            const elapsed = now - startDate;
+            const progress = Math.min((elapsed / totalYear) * 100, 100);
             
-            const blob = new Blob([outputText], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'º½Â·µã×ª»»½á¹û.txt';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            document.getElementById('progressBar').style.width = progress + '%';
         }
-        
-        // Çå¿ÕËùÓĞ
-        function clearAll() {
-            document.getElementById('inputText').value = '';
-            document.getElementById('outputText').value = '';
-            document.getElementById('failedItems').style.display = 'none';
-            updateStats('', [], 0, 0, []);
-        }
-        
-        // ¼ÓÔØÊ¾Àı
-        function loadExample() {
-            const example = `±±¾©/Ê×¶¼¾­RUSDO¡¢W45VAGBI¡¢B215EKETA¡¢B208³¤ÖÎNDB(SQ)ÖÁ³¤ÖÎ/Íõ´å
-Î÷°²/ÏÌÑô¾­Âå´¨VOR(WJC)¡¢G212´óÍõ×¯VOR(VYK)¡¢W34VAPGU¡¢W100ORAVA¡¢W201UNSEK¡¢A326DONVO¡¢G597ÖÁAGAVO
-Óª¿Ú/À¼Æì¾­P389¡¢J154P388¡¢A588SANKO¡¢A326IKADI¡¢W113ÑÎ³ÇVOR(YCH)¡¢W185NIXEM¡¢A593ÎŞÎıVOR(VMB)¡¢W161SASANÖÁÎŞÎı/Ë¶·Å`;
-            
-            document.getElementById('inputText').value = example;
-        }
-        
-        // ÊµÊ±¸üĞÂÊäÈëÍ³¼Æ
-        document.getElementById('inputText').addEventListener('input', function() {
-            const text = this.value;
-            document.getElementById('inputLineCount').textContent = text.split('\n').length;
-            document.getElementById('inputCharCount').textContent = text.length;
-        });
-        
-        // ³õÊ¼»¯
-        window.onload = function() {
-            updateStats('', [], 0, 0, []);
-        };
+
+        // ç«‹å³æ›´æ–°ä¸€æ¬¡ï¼Œç„¶åæ¯ç§’æ›´æ–°
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
     </script>
 </body>
 </html>
